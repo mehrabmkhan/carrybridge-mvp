@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit Package{% else %}Send a Package{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container page-wrapper">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">{% if editing %}✏️ Edit Package{% else %}📦 Send a Package{% endif %}</h1>
+      <p class="section-sub">{% if editing %}Update your sender request details{% else %}Post your delivery request — CarryBridge will match you with a traveller on the same route{% endif %}</p>
+    </div>
+    <a href="{{ url_for('packages.list_packages') }}" class="btn btn-outline">← Back</a>
+  </div>
+
+  <div style="max-width:640px; margin:0 auto;">
+    <div class="card">
+      <form method="POST" action="{% if editing %}{{ url_for('packages.edit_package', pkg_id=pkg.id) }}{% else %}{{ url_for('packages.create_package') }}{% endif %}" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="title">Package Title *</label>
+          <input id="title" class="form-control" type="text" name="title" placeholder="e.g. Birthday gift for mom" required value="{{ pkg.title if editing else '' }}"/>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="origin">Pickup Location *</label>
+            <input id="origin" class="form-control" type="text" name="origin" placeholder="e.g. New York" required value="{{ pkg.origin if editing else '' }}"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="destination">Delivery Location *</label>
+            <input id="destination" class="form-control" type="text" name="destination" placeholder="e.g. London" required value="{{ pkg.destination if editing else '' }}"/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="weight_kg">Package Weight (kg) *</label>
+            <input id="weight_kg" class="form-control" type="number" name="weight_kg" step="0.1" min="0.1" placeholder="e.g. 2.5" required value="{{ pkg.weight_kg if editing else '' }}"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="offered_price">Offered Price (USD) *</label>
+            <input id="offered_price" class="form-control" type="number" name="offered_price" step="1" min="0" placeholder="e.g. 25" required value="{{ pkg.offered_price if editing else '' }}"/>
+            <p class="form-hint">Total amount offered to the traveller (demo — no real payment)</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="deadline_date">Delivery Deadline *</label>
+          <input id="deadline_date" class="form-control" type="date" name="deadline_date" required value="{{ pkg.deadline_date if editing else '' }}"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="description">Package Description (optional)</label>
+          <textarea id="description" class="form-control" name="description" placeholder="What's in the package? Confirm: no prohibited items (no weapons, drugs, liquids over 100ml, or restricted goods).">{{ pkg.description if editing else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-teal btn-block btn-lg">
+          {% if editing %}💾 Save Changes{% else %}📦 Post Package{% endif %}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

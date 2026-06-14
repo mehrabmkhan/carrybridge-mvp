@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="{% block meta_description %}CarryBridge — peer-to-peer travel logistics marketplace connecting senders with travellers who have unused luggage capacity.{% endblock %}"/>
+  <title>{% block title %}CarryBridge{% endblock %} | CarryBridge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="{{ url_for('index') }}" class="nav-brand">
+      <div class="logo-icon">✈</div>
+      CarryBridge
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{{ url_for('trips.list_trips') }}" {% if request.endpoint and 'trips' in request.endpoint %}class="active"{% endif %}>Traveller Routes</a></li>
+      <li><a href="{{ url_for('packages.list_packages') }}" {% if request.endpoint and 'packages' in request.endpoint %}class="active"{% endif %}>Sender Requests</a></li>
+      {% if current_user.is_authenticated %}
+      <li><a href="{{ url_for('bookings.my_bookings') }}" {% if request.endpoint and 'bookings' in request.endpoint %}class="active"{% endif %}>My Matches</a></li>
+      <li><a href="{{ url_for('trips.my_trips') }}">My Routes</a></li>
+      <li><a href="{{ url_for('packages.my_packages') }}">My Packages</a></li>
+      {% endif %}
+    </ul>
+
+    <div class="nav-cta">
+      {% if current_user.is_authenticated %}
+        <span class="fs-sm text-secondary">Hi, {{ current_user.name.split()[0] }}</span>
+        <a href="{{ url_for('trips.create_trip') }}" class="btn btn-primary btn-sm">+ Post Trip</a>
+        <a href="{{ url_for('packages.create_package') }}" class="btn btn-teal btn-sm">+ Send Package</a>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-sm">Log In</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Sign Up Free</a>
+      {% endif %}
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Flash Messages -->
+<div class="container" style="padding-top: 72px;">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div style="padding-top: 1rem;">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}" role="alert">
+            {% if category == 'success' %}✅{% elif category == 'danger' %}❌{% elif category == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+</div>
+
+<!-- Main Content -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>© 2025 CarryBridge · Peer-to-peer travel logistics marketplace · CN8828 Cloud Computing Project &mdash; <span style="color:rgba(148,163,184,0.5);">MVP Demo — no real payments, escrow, or customs processing</span></p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

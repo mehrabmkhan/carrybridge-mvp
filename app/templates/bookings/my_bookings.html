@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="container page-wrapper">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">📋 My Matches &amp; Demo Escrow Status</h1>
+      <p class="section-sub">Track your sender requests, traveller routes, and demo escrow delivery status</p>
+    </div>
+  </div>
+
+  <!-- Demo Escrow note -->
+  <div class="card mb-3" style="border-color:rgba(56,189,248,0.15);background:rgba(56,189,248,0.04);padding:.75rem 1.25rem;">
+    <p class="fs-xs" style="color:#7dd3fc;margin:0;">🔒 <strong>Demo Escrow Status:</strong> Pending → Accepted (pickup) → Completed (delivered). No real payment or escrow processing occurs in this MVP.</p>
+  </div>
+
+  <!-- As Sender -->
+  <h2 class="section-title mb-2" style="font-size:1.1rem;color:var(--text-secondary);">📦 Sender Requests</h2>
+  {% if as_sender %}
+    <div class="grid mb-4" style="gap:0.75rem;margin-bottom:2rem;">
+      {% for b in as_sender %}
+      <div class="booking-row">
+        <div class="booking-info">
+          <p class="fw-semibold">{{ b.pkg_title }}</p>
+          <div class="route fs-sm mt-1">
+            <span>{{ b.pkg_origin }}</span><span class="route-arrow">→</span><span>{{ b.pkg_destination }}</span>
+          </div>
+          <p class="fs-xs text-muted mt-1">Traveler: <strong style="color:var(--text-primary);">{{ b.traveler_name }}</strong> · Departs {{ b.departure_date }}</p>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div class="price-tag" style="font-size:1rem;">${{ "%.0f"|format(b.offered_price) }}</div>
+          <div class="mt-1">
+            <span class="badge
+              {% if b.status == 'pending' %}badge-yellow
+              {% elif b.status == 'accepted' %}badge-green
+              {% elif b.status == 'completed' %}badge-teal
+              {% elif b.status in ['rejected','cancelled'] %}badge-red
+              {% else %}badge-gray{% endif %}">
+              {{ b.status|capitalize }}
+            </span>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <a href="{{ url_for('bookings.booking_detail', booking_id=b.id) }}" class="btn btn-outline btn-sm">View</a>
+          {% if b.status in ['pending', 'accepted'] %}
+          <form method="POST" action="{{ url_for('bookings.update_booking', booking_id=b.id) }}" class="delete-form">
+            <input type="hidden" name="status" value="cancelled"/>
+            <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state" style="padding:2rem 0;">
+      <div class="empty-icon" style="font-size:2.5rem;">📦</div>
+      <p>You haven't matched any of your packages with a traveller route yet.</p>
+      <a href="{{ url_for('packages.create_package') }}" class="btn btn-teal mt-2 btn-sm">Post a Sender Request</a>
+    </div>
+  {% endif %}
+
+  <!-- As Traveller -->
+  <h2 class="section-title mb-2 mt-4" style="font-size:1.1rem;color:var(--text-secondary);">✈ Traveller Routes</h2>
+  {% if as_traveler %}
+    <div class="grid" style="gap:0.75rem;">
+      {% for b in as_traveler %}
+      <div class="booking-row">
+        <div class="booking-info">
+          <p class="fw-semibold">{{ b.pkg_title }}</p>
+          <div class="route fs-sm mt-1">
+            <span>{{ b.pkg_origin }}</span><span class="route-arrow">→</span><span>{{ b.pkg_destination }}</span>
+          </div>
+          <p class="fs-xs text-muted mt-1">From <strong style="color:var(--text-primary);">{{ b.sender_name }}</strong> · {{ b.weight_kg }}kg · Departs {{ b.departure_date }}</p>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div class="price-tag" style="font-size:1rem;">${{ "%.0f"|format(b.offered_price) }}</div>
+          <div class="mt-1">
+            <span class="badge
+              {% if b.status == 'pending' %}badge-yellow
+              {% elif b.status == 'accepted' %}badge-green
+              {% elif b.status == 'completed' %}badge-teal
+              {% elif b.status in ['rejected','cancelled'] %}badge-red
+              {% else %}badge-gray{% endif %}">
+              {{ b.status|capitalize }}
+            </span>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <a href="{{ url_for('bookings.booking_detail', booking_id=b.id) }}" class="btn btn-outline btn-sm">View</a>
+          {% if b.status == 'pending' %}
+          <form method="POST" action="{{ url_for('bookings.update_booking', booking_id=b.id) }}">
+            <input type="hidden" name="status" value="accepted"/>
+            <button type="submit" class="btn btn-primary btn-sm">Accept</button>
+          </form>
+          <form method="POST" action="{{ url_for('bookings.update_booking', booking_id=b.id) }}">
+            <input type="hidden" name="status" value="rejected"/>
+            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+          </form>
+          {% elif b.status == 'accepted' %}
+          <form method="POST" action="{{ url_for('bookings.update_booking', booking_id=b.id) }}">
+            <input type="hidden" name="status" value="completed"/>
+            <button type="submit" class="btn btn-teal btn-sm">📨 Confirm Delivered</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state" style="padding:2rem 0;">
+      <div class="empty-icon" style="font-size:2.5rem;">✈</div>
+      <p>No sender requests have matched your traveller routes yet.</p>
+      <a href="{{ url_for('trips.create_trip') }}" class="btn btn-primary mt-2 btn-sm">Post a Route</a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

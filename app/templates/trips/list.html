@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{% if my_trips %}My Trips{% else %}Browse Trips{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container page-wrapper">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">{% if my_trips %}My Posted Trips{% else %}✈ Available Trips{% endif %}</h1>
+      <p class="section-sub">{% if my_trips %}Your posted routes as a traveller{% else %}Travellers with unused luggage capacity — ready to carry your package{% endif %}</p>
+    </div>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('trips.create_trip') }}" class="btn btn-primary">+ Post a Trip</a>
+    {% endif %}
+  </div>
+
+  {% if not my_trips %}
+  <form class="filter-bar" method="GET" action="{{ url_for('trips.list_trips') }}">
+    <div class="form-group">
+      <label class="form-label" for="origin">From</label>
+      <input id="origin" class="form-control" type="text" name="origin" placeholder="City or country" value="{{ origin }}"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="destination">To</label>
+      <input id="destination" class="form-control" type="text" name="destination" placeholder="City or country" value="{{ destination }}"/>
+    </div>
+    <div class="form-group" style="flex:0; min-width:unset;">
+      <label class="form-label">&nbsp;</label>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    {% if origin or destination %}
+      <div class="form-group" style="flex:0; min-width:unset;">
+        <label class="form-label">&nbsp;</label>
+        <a href="{{ url_for('trips.list_trips') }}" class="btn btn-outline">Clear</a>
+      </div>
+    {% endif %}
+  </form>
+  {% endif %}
+
+  {% if trips %}
+    <div class="grid grid-auto">
+      {% for trip in trips %}
+      <a href="{{ url_for('trips.trip_detail', trip_id=trip.id) }}" style="text-decoration:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="route">
+              <span>{{ trip.origin }}</span>
+              <span class="route-arrow">→</span>
+              <span>{{ trip.destination }}</span>
+            </div>
+            <div class="price-tag">${{ "%.0f"|format(trip.price_per_kg) }}<span class="fs-xs text-muted">/kg</span></div>
+          </div>
+          <div class="card-meta">
+            <span class="badge badge-blue">📅 {{ trip.departure_date }}</span>
+            <span class="badge badge-teal">⚖ {{ trip.max_weight_kg }}kg unused space</span>
+          </div>
+          {% if trip.notes %}
+            <p class="fs-sm mt-2" style="color:var(--text-muted);margin-top:0.75rem;">{{ trip.notes[:80] }}{% if trip.notes|length > 80 %}…{% endif %}</p>
+          {% endif %}
+          <div class="flex justify-between align-center mt-2" style="margin-top:0.75rem;">
+            <span class="fs-xs text-muted">by {{ trip.traveler_name }}</span>
+            {% if my_trips and current_user.is_authenticated and trip.traveler_id == current_user.id %}
+              <span class="badge badge-gray">Your trip</span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">✈</div>
+      <h3>No trips found</h3>
+      <p>{% if origin or destination %}Try different search terms, or {% endif %}be the first to post a traveller route!</p>
+      <a href="{{ url_for('trips.create_trip') }}" class="btn btn-primary mt-2">Post a Trip</a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

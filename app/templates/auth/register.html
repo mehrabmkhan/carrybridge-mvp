@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon" style="background:linear-gradient(135deg,#3b82f6,#14b8a6);display:flex;align-items:center;justify-content:center;">✈</div>
+      <h1>Join CarryBridge</h1>
+      <p class="mt-1">Create your free account — act as a sender, a traveller, or both</p>
+    </div>
+
+    <form id="register-form" method="POST" action="{{ url_for('auth.register') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="name">Full name</label>
+        <input id="name" class="form-control" type="text" name="name" placeholder="Jane Smith" required autocomplete="name"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input id="email" class="form-control" type="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input id="password" class="form-control" type="password" name="password" placeholder="Min 6 chars" required autocomplete="new-password"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirm_password">Confirm password</label>
+          <input id="confirm_password" class="form-control" type="password" name="confirm_password" placeholder="Repeat password" required autocomplete="new-password"/>
+        </div>
+      </div>
+
+      <p class="fs-xs text-muted mb-3">
+        One account lets you act as both a <strong style="color:var(--accent-light);">Traveller</strong> (post your route, offer unused luggage space, earn per kg) and a <strong style="color:#2dd4bf;">Sender</strong> (post package requests, match with traveller routes, track demo escrow status).
+      </p>
+
+      <button id="register-btn" type="submit" class="btn btn-primary btn-block btn-lg">Create Account</button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <p class="text-center fs-sm" style="color:var(--text-secondary);">
+      Already have an account? <a href="{{ url_for('auth.login') }}" style="font-weight:600;">Sign in →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block meta_description %}CarryBridge matches senders with verified travellers who have unused luggage capacity — affordable peer-to-peer international package delivery on routes that already exist.{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">✈ Peer-to-Peer Travel Logistics Marketplace</div>
+    <h1>Send Packages Through<br><span class="gradient-text">Travellers Already Flying</span></h1>
+    <p>CarryBridge matches senders with travellers who have unused luggage capacity, creating affordable peer-to-peer international delivery.</p>
+    <div class="hero-cta">
+      <a href="{{ url_for('packages.create_package') }}" class="btn btn-primary btn-lg">📦 Send a Package</a>
+      <a href="{{ url_for('trips.create_trip') }}" class="btn btn-teal btn-lg">✈ Post Your Trip</a>
+      <a href="{{ url_for('trips.list_trips') }}" class="btn btn-outline btn-lg">🗺 View Matches →</a>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <div class="card mb-4" style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; padding:1.25rem 2rem; text-align:center;">
+    <div><div style="font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Up to 70%</div><div class="text-muted fs-sm">Cheaper than standard courier</div></div>
+    <div style="width:1px;background:var(--border);"></div>
+    <div><div style="font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Route-based</div><div class="text-muted fs-sm">Matched by origin, destination & date</div></div>
+    <div style="width:1px;background:var(--border);"></div>
+    <div><div style="font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">100%</div><div class="text-muted fs-sm">Transparent, negotiated pricing</div></div>
+  </div>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <div class="section-header" style="justify-content:center; text-align:center; display:block;">
+      <h2>How It Works</h2>
+      <p class="mt-1">Four steps — whether you're a sender or a traveller.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card step-card">
+        <div class="step-number">1</div>
+        <h3>Traveller Posts Route</h3>
+        <p class="mt-1">Travellers post their upcoming flight route and declare how much unused luggage space they can carry.</p>
+      </div>
+      <div class="card step-card">
+        <div class="step-number">2</div>
+        <h3>Sender Posts Package</h3>
+        <p class="mt-1">Senders post a delivery request, describe the package contents, and confirm the item is allowed under prohibited-item rules.</p>
+      </div>
+      <div class="card step-card">
+        <div class="step-number">3</div>
+        <h3>Route & Weight Match</h3>
+        <p class="mt-1">CarryBridge matches route, weight, and travel timing. Senders browse matched trips and send a booking request.</p>
+      </div>
+      <div class="card step-card">
+        <div class="step-number">4</div>
+        <h3>Demo Escrow Tracks Delivery</h3>
+        <p class="mt-1">A demo trust/escrow status tracks pickup → in transit → delivered. Traveller marks delivery complete to close the booking.</p>
+      </div>
+    </div>
+
+    <!-- MVP / Trust note -->
+    <div class="card mt-4" style="border-color:rgba(245,158,11,0.2);background:rgba(245,158,11,0.04);padding:1rem 1.5rem;">
+      <p class="fs-sm" style="color:var(--warning);margin:0;">
+        ⚠️ <strong>MVP Demo:</strong> No real payment processing, no real escrow, no real ID verification, and no legal/customs automation. This is a proof-of-concept for academic evaluation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why CarryBridge -->
+  <section style="padding: 3rem 0;">
+    <div class="section-header" style="justify-content:center; text-align:center; display:block;">
+      <h2>Why CarryBridge?</h2>
+      <p class="mt-1">Sustainable, affordable logistics built on existing travel routes.</p>
+    </div>
+    <div class="grid grid-3 mt-3">
+      <div class="card" style="text-align:center;padding:1.75rem 1.5rem;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">💰</div>
+        <h3>Affordable Delivery</h3>
+        <p class="mt-1 fs-sm">Pay only for the luggage space you use — no courier markups. Travellers set their own per-kg rate.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:1.75rem 1.5rem;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">🌍</div>
+        <h3>Sustainable Routes</h3>
+        <p class="mt-1 fs-sm">No extra flights, no extra trucks. Packages travel on journeys that are already happening — zero additional carbon footprint.</p>
+      </div>
+      <div class="card" style="text-align:center;padding:1.75rem 1.5rem;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">🔒</div>
+        <h3>Trust & Transparency</h3>
+        <p class="mt-1 fs-sm">Demo escrow status, prohibited-item confirmation, and transparent per-kg pricing keep every transaction clear for both parties.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="card mt-2" style="background:linear-gradient(135deg,rgba(59,130,246,0.12),rgba(20,184,166,0.08));border-color:rgba(59,130,246,0.2);text-align:center;padding:3rem 2rem;">
+    <h2 style="margin-bottom:0.75rem;">Ready to bridge the gap?</h2>
+    <p style="margin-bottom:1.75rem;">Join CarryBridge for free — post a sender request or list your unused luggage space in minutes.</p>
+    <div class="hero-cta">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('trips.list_trips') }}" class="btn btn-primary btn-lg">Browse Traveller Routes</a>
+        <a href="{{ url_for('packages.list_packages') }}" class="btn btn-outline btn-lg">Browse Sender Requests</a>
+      {% else %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Create Free Account</a>
+        <a href="{{ url_for('trips.list_trips') }}" class="btn btn-outline btn-lg">Browse Routes</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Academic / Cloud Project Note -->
+  <div class="card mt-4" style="border-color:rgba(56,189,248,0.15);background:rgba(56,189,248,0.04);padding:1.25rem 1.75rem;">
+    <p class="fs-xs fw-semibold" style="text-transform:uppercase;letter-spacing:.07em;color:#7dd3fc;margin-bottom:.5rem;">☁ CN8828 Cloud Computing — Academic Project</p>
+    <p class="fs-sm" style="color:var(--text-secondary);margin:0;">
+      This MVP is first deployed on a VMware Ubuntu VM, containerised with Docker, backed up locally and to S3,
+      then migrated to AWS EC2/S3 as part of the CN8828 Cloud Computing module.
+      It demonstrates real-world cloud migration patterns in a peer-to-peer logistics context.
+    </p>
+  </div>
+
+</div>
+{% endblock %}

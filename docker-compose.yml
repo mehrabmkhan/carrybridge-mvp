@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - db_data:/app/instance
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=local-dev-secret-change-in-production
+    restart: unless-stopped
+
+volumes:
+  db_data:

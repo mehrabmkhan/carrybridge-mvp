@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit Trip{% else %}Post a Trip{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container page-wrapper">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">{% if editing %}✏️ Edit Trip{% else %}✈ Post a Trip{% endif %}</h1>
+      <p class="section-sub">{% if editing %}Update your route details{% else %}List your upcoming flight and offer your unused luggage space to senders{% endif %}</p>
+    </div>
+    <a href="{{ url_for('trips.list_trips') }}" class="btn btn-outline">← Back to Trips</a>
+  </div>
+
+  <div style="max-width:640px; margin:0 auto;">
+    <div class="card">
+      <form method="POST" action="{% if editing %}{{ url_for('trips.edit_trip', trip_id=trip.id) }}{% else %}{{ url_for('trips.create_trip') }}{% endif %}" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="origin">Origin *</label>
+            <input id="origin" class="form-control" type="text" name="origin" placeholder="e.g. New York" required value="{{ trip.origin if editing else '' }}"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="destination">Destination *</label>
+            <input id="destination" class="form-control" type="text" name="destination" placeholder="e.g. London" required value="{{ trip.destination if editing else '' }}"/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="departure_date">Departure Date *</label>
+            <input id="departure_date" class="form-control" type="date" name="departure_date" required value="{{ trip.departure_date if editing else '' }}"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="arrival_date">Arrival Date *</label>
+            <input id="arrival_date" class="form-control" type="date" name="arrival_date" required value="{{ trip.arrival_date if editing else '' }}"/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="max_weight_kg">Available Weight (kg) *</label>
+            <input id="max_weight_kg" class="form-control" type="number" name="max_weight_kg" step="0.5" min="0.1" placeholder="e.g. 5" required value="{{ trip.max_weight_kg if editing else '' }}"/>
+            <p class="form-hint">Max weight of packages you can carry (unused luggage capacity)</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="price_per_kg">Price per kg (USD) *</label>
+            <input id="price_per_kg" class="form-control" type="number" name="price_per_kg" step="0.50" min="0" placeholder="e.g. 10" required value="{{ trip.price_per_kg if editing else '' }}"/>
+            <p class="form-hint">Your asking rate per kilogram</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="notes">Notes (optional)</label>
+          <textarea id="notes" class="form-control" name="notes" placeholder="Any item restrictions? Fragile items only? No liquids? Special handling conditions?">{{ trip.notes if editing else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          {% if editing %}💾 Save Changes{% else %}✈ Post Trip{% endif %}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

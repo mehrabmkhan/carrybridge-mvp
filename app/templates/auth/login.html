@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Log In{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon" style="background:linear-gradient(135deg,#3b82f6,#14b8a6);display:flex;align-items:center;justify-content:center;">✈</div>
+      <h1>Welcome back</h1>
+      <p class="mt-1">Sign in to your CarryBridge account</p>
+    </div>
+
+    <form id="login-form" method="POST" action="{{ url_for('auth.login') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input id="email" class="form-control" type="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" class="form-control" type="password" name="password" placeholder="••••••••" required autocomplete="current-password"/>
+      </div>
+
+      <div class="flex justify-between align-center mb-3" style="margin-top:-0.5rem;">
+        <label class="flex align-center gap-1 fs-sm" style="cursor:pointer;color:var(--text-secondary);">
+          <input type="checkbox" name="remember" style="accent-color:var(--accent);width:14px;height:14px;"/> Remember me
+        </label>
+      </div>
+
+      <button id="login-btn" type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <p class="text-center fs-sm" style="color:var(--text-secondary);">
+      Don't have an account? <a href="{{ url_for('auth.register') }}" style="font-weight:600;">Create one free →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
